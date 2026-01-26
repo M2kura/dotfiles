@@ -38,6 +38,8 @@ return {
             },
           },
         },
+
+        luau_lsp = {},
       }
 
       require('mason').setup()
@@ -56,6 +58,8 @@ return {
             server.on_attach = on_attach
             require('lspconfig')[server_name].setup(server)
           end,
+
+          ['stylua'] = function() end,
         },
       }
     end,
