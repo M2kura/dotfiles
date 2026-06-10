@@ -1,0 +1,16 @@
+#!/bin/bash
+# Toggles whether closing the laptop lid suspends/locks the screen.
+# Requires passwordless sudo for the specific commands — see etc/sudoers.d/toggle-lid-lock.
+
+DROPIN="/etc/systemd/logind.conf.d/99-lid-nolock.conf"
+
+if [ -f "$DROPIN" ]; then
+    sudo rm -f "$DROPIN"
+    sudo systemctl kill -s HUP systemd-logind
+    notify-send -i system-lock-screen "Lid lock enabled" "Screen will lock when lid is closed"
+else
+    sudo mkdir -p /etc/systemd/logind.conf.d
+    printf '[Login]\nHandleLidSwitch=ignore\n' | sudo tee "$DROPIN" > /dev/null
+    sudo systemctl kill -s HUP systemd-logind
+    notify-send -i system-lock-screen "Lid lock disabled" "Screen will NOT lock when lid is closed"
+fi
