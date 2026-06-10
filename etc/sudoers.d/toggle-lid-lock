@@ -1,0 +1,7 @@
+# Allow lid lock toggle script to run without a password prompt.
+# Install: sudo cp etc/sudoers.d/toggle-lid-lock /etc/sudoers.d/toggle-lid-lock
+# Replace YOUR_USERNAME with your actual username.
+YOUR_USERNAME ALL=(ALL) NOPASSWD: /bin/mkdir -p /etc/systemd/logind.conf.d
+YOUR_USERNAME ALL=(ALL) NOPASSWD: /bin/rm -f /etc/systemd/logind.conf.d/99-lid-nolock.conf
+YOUR_USERNAME ALL=(ALL) NOPASSWD: /usr/bin/tee /etc/systemd/logind.conf.d/99-lid-nolock.conf
+YOUR_USERNAME ALL=(ALL) NOPASSWD: /usr/bin/systemctl kill -s HUP systemd-logind
