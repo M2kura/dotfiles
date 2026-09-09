@@ -1,0 +1,12 @@
+vim
+git
+curl
+unzip
+tar
+make
+gcc
+ripgrep
+xclip
+nano
+htop
+man-db

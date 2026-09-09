@@ -26,6 +26,11 @@ if [ "$PACKAGE_MANAGER" = "pacman" ]; then
     echo "Installing packages from arch-packages.txt..."
 	sudo pacman -S --needed --noconfirm - < "$DOTFILES/arch-packages.txt"
     echo "Finished installing packages"
+elif [ "$PACKAGE_MANAGER" = "apt" ]; then
+    echo "Installing packages from debian-packages.txt..."
+    sudo apt-get update
+    sudo apt-get install -y $(cat "$DOTFILES/debian-packages.txt")
+    echo "Finished installing packages"
 elif [ "$PACKAGE_MANAGER" = "dnf" ]; then
     echo "Installing packages from fedora-packages.txt..."
 	sudo dnf install -y $(cat "$DOTFILES/fedora-packages.txt")
